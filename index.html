@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UZBEK AI</title>
+<style>
+body{margin:0;font-family:Arial;background:#eef5ff;color:#10234a}
+header{background:#1265e9;color:white;padding:22px;text-align:center;font-size:25px;font-weight:bold}
+#chat{padding:15px;height:65vh;overflow:auto}
+.msg{padding:12px;margin:10px 0;border-radius:14px;max-width:85%;white-space:pre-wrap}
+.user{background:#cfe2ff;margin-left:auto}
+.ai{background:white}
+footer{position:fixed;bottom:0;background:white;padding:12px;display:flex;width:100%;box-sizing:border-box;gap:7px}
+input{flex:1;padding:13px;border:1px solid #aaa;border-radius:12px;font-size:16px;min-width:0}
+button{background:#1265e9;color:white;border:0;border-radius:12px;padding:12px}
+</style>
+</head>
+<body>
+<header>UZBEK AI</header>
+<div id="chat">
+<div class="msg ai">Assalomu alaykum! Men UZBEK AI. Savolingizni yozing.</div>
+</div>
+<footer>
+<input id="message" placeholder="Xabar yozing...">
+<button onclick="send()">Yuborish</button>
+</footer>
+<script>
+const SERVER="https://uzbek-ai-0gzj.onrender.com";
+async function send(){
+const input=document.getElementById("message");
+const chat=document.getElementById("chat");
+const message=input.value.trim();
+if(!message)return;
+chat.innerHTML+='<div class="msg user"></div>';
+chat.lastElementChild.textContent=message;
+input.value="";
+const loading=document.createElement("div");
+loading.className="msg ai";
+loading.textContent="Javob tayyorlanmoqda...";
+chat.appendChild(loading);
+chat.scrollTop=chat.scrollHeight;
+try{
+const r=await fetch(SERVER+"/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message})
+});
+const data=await r.json();
+loading.textContent=data.answer||data.error||"Javob olinmadi";
+}catch(e){
+loading.textContent="Ulanishda xatolik. Serverni tekshiring.";
+}
+chat.scrollTop=chat.scrollHeight;
+}
+document.getElementById("message").addEventListener("keydown",e=>{
+if(e.key==="Enter")send();
+});
+</script>
+</body>
+</html>
