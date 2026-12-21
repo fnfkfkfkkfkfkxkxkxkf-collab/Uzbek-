@@ -1,0 +1,12 @@
+{
+  "name": "uzbek-ai",
+  "version": "1.0.0",
+  "description": "UZBEK AI backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
